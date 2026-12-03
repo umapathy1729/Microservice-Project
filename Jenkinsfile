@@ -1,19 +1,19 @@
 pipeline {
     agent any 
     environment {
-        EC2_IP = "13.206.38.97"
+        EC2_IP = "18.206.139.139"
     }
     stages {
         stage('Git checkout code') {
             steps {
                 git branch: 'main', 
-                credentialsId: 'Github-credentials', 
+                credentialsId: 'mymicro-github', 
                 url: 'https://github.com/umapathy1729/Microservice-Project.git'
             }
         }
         stage('Deploy to EC2') {
             steps {
-                sshagent(['ec2_key']) {
+                sshagent(['mymicro-key']) {
                     sh '''
                     ssh -o StrictHostKeyChecking=no ubuntu@${EC2_IP} '
                     set -e
