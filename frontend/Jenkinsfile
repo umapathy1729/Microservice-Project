@@ -15,7 +15,7 @@ pipeline {
             steps {
                 git(
                     branch: 'main',
-                    credentialsId: 'Github-credentials',
+                    credentialsId: 'mymicro-github',
                     url: 'https://github.com/umapathy1729/Microservice-Project.git'
                 )
             }
